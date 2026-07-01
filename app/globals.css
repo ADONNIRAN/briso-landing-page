@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-briso-navy: #020c1b;
+  --color-briso-navy-light: #0a1628;
+  --color-briso-navy-card: #0d1f35;
+  --color-briso-blue: #1e88e5;
+  --color-briso-blue-light: #42a5f5;
+  --color-briso-green: #00c853;
+  --color-briso-green-dark: #00a844;
+  --color-briso-gold: #f5c518;
+  --color-briso-gold-dark: #d4a017;
+  --color-briso-purple: #7c4dff;
+  --color-briso-text: #e8edf5;
+  --color-briso-muted: #8b9cb8;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-briso-navy);
+  color: var(--color-briso-text);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--color-briso-green) 30%, transparent);
+  color: white;
+}
+
+.glow-green {
+  box-shadow: 0 0 30px color-mix(in srgb, var(--color-briso-green) 25%, transparent);
+}
+
+.glow-gold {
+  box-shadow: 0 0 30px color-mix(in srgb, var(--color-briso-gold) 30%, transparent);
+}
+
+.glow-blue {
+  box-shadow: 0 0 30px color-mix(in srgb, var(--color-briso-blue) 25%, transparent);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-briso-green), var(--color-briso-blue-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-padding {
+  @apply px-4 py-16 sm:px-6 lg:px-8 lg:py-24;
+}
+
+.container-briso {
+  @apply mx-auto max-w-7xl;
+}
+
+.card-briso {
+  @apply rounded-2xl border border-white/10 bg-briso-navy-card/80 backdrop-blur-sm;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-briso-green px-6 py-3 font-semibold text-briso-navy transition-all duration-200 hover:bg-briso-green-dark hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-briso-green focus:ring-offset-2 focus:ring-offset-briso-navy;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3 font-semibold text-briso-text transition-all duration-200 hover:border-briso-green/50 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-briso-green focus:ring-offset-2 focus:ring-offset-briso-navy;
+}
+
+.input-briso {
+  @apply w-full rounded-xl border border-white/15 bg-briso-navy-light px-4 py-3 text-briso-text placeholder:text-briso-muted transition-colors focus:border-briso-green focus:outline-none focus:ring-1 focus:ring-briso-green;
+}
+
+.label-briso {
+  @apply mb-1.5 block text-sm font-medium text-briso-muted;
+}
+
+.error-briso {
+  @apply mt-1 text-sm text-red-400;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
